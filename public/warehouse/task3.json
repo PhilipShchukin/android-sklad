@@ -1,0 +1,55 @@
+{
+  "agent": "Numbus",
+  "shipDate": "2025-11-19T21:00:00.000Z",
+  "code": 55,
+  "creator": "admin",
+  "applicationNumber": 55,
+  "closeDate": "2025-11-19T21:00:00.000Z",
+  "invoiceDate": "2025-11-19T21:00:00.000Z",
+  "yearDate": "2025-11-19T09:27:33.910Z",
+  "description": "",
+  "selectedReports": [
+    {
+      "id": "cmi4a6mlz0000ij5cc532q3zn",
+      "quantity": 120,
+      "selectAll": true,
+      "reportData": {
+        "id": "cmi4a6mlz0000ij5cc532q3zn",
+        "startDate": "2025-08-14T09:50:50.000Z",
+        "endDate": "2025-08-14T09:54:51.000Z",
+        "gtin": "04810272002833",
+        "agent": "Numbus",
+        "manufactureDate": "27.06.2025",
+        "bbd": "26.06.2027",
+        "batch": "3270625",
+        "name": "Джем3",
+        "description": "ДЖЕМ ВИШНЕВЫЙ ПАСТЕРИЗОВАННЫЙ",
+        "status": "IN_STOCK",
+        "createdAt": "2025-11-18T07:57:42.264Z",
+        "updatedAt": "2025-11-18T07:57:42.264Z",
+        "codesCount": 120
+      }
+    },
+    {
+      "id": "cmi4a6rp0003tij5cf45anjc3",
+      "quantity": 400,
+      "selectAll": true,
+      "reportData": {
+        "id": "cmi4a6rp0003tij5cf45anjc3",
+        "startDate": "2025-08-14T12:40:56.000Z",
+        "endDate": "2025-08-14T13:20:30.000Z",
+        "gtin": "04810272003557",
+        "agent": "Numbus",
+        "manufactureDate": "25.06.2025",
+        "bbd": "24.06.2027",
+        "batch": "1250625",
+        "name": "Джем5",
+        "description": "ДЖЕМ МАНГО-МАРАКУЙЯ-ЯБЛОКО ПАСТЕРИЗОВАННЫЙ",
+        "status": "IN_STOCK",
+        "createdAt": "2025-11-18T07:57:48.853Z",
+        "updatedAt": "2025-11-18T07:57:48.853Z",
+        "codesCount": 400
+      }
+    }
+  ]
+}

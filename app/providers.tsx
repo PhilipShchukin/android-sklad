@@ -4,7 +4,15 @@ import { AppSidebar } from '@/components/shared/app-sidebar';
 import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { Toaster } from '@/components/ui/sonner';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { usePathname } from 'next/navigation';
 import { PropsWithChildren, useState } from 'react';
+
+const routeTitles: Record<string, string> = {
+  '/': 'Главная',
+  '/shipments': 'Все отгрузки',
+  '/search': 'Сканирование',
+  // добавьте другие маршруты
+};
 
 export function Providers({ children }: PropsWithChildren) {
   const [client] = useState(
@@ -16,6 +24,8 @@ export function Providers({ children }: PropsWithChildren) {
       },
     }),
   );
+  const pathname = usePathname();
+  const currentTitle = routeTitles[pathname] || '';
   return (
     <QueryClientProvider client={client}>
       <SidebarProvider>
@@ -26,7 +36,8 @@ export function Providers({ children }: PropsWithChildren) {
           <div className="flex justify-between border-b p-4">
             <div className="flex items-center gap-2">
               <SidebarTrigger />
-              <h1 className="text-lg font-medium">title</h1>
+              {/* <h1 className="text-lg font-medium">title</h1> */}
+              <h1 className="text-lg font-medium">{currentTitle}</h1>
             </div>
             {/* <div>
                 <ModeToggle />

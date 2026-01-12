@@ -1,7 +1,6 @@
 export enum ApiRoutes {
   FULL_ALL = 'android/find-all',
   CREATE_ANDROID = 'android/create',
- 
 }
 
 export enum Status {

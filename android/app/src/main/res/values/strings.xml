@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Sklad Terminal</string>
+    <string name="title_activity_main">Sklad Terminal</string>
+    <string name="package_name">com.sklad.app</string>
+    <string name="custom_url_scheme">com.sklad.app</string>
+</resources>

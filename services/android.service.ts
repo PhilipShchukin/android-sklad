@@ -2,7 +2,6 @@ import { ShipmentsResponse } from '@/types/android-types';
 import { ApiRoutes, Status } from './constants';
 import { axiosClassic } from './interceptors';
 
-
 export const getAll = async (): Promise<ShipmentsResponse> => {
   return (await axiosClassic.get(ApiRoutes.FULL_ALL)).data;
 };
