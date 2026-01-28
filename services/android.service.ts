@@ -1,15 +1,35 @@
-import { ShipmentsResponse } from '@/types/android-types';
-import { ApiRoutes, Status } from './constants';
+import { ShipmentData, ShipmentsResponseNew } from '@/types/types-shipments';
+import { ApiRoutes } from './constants';
 import { axiosClassic } from './interceptors';
 
-export const getAll = async (): Promise<ShipmentsResponse> => {
-  return (await axiosClassic.get(ApiRoutes.FULL_ALL)).data;
+export type ScanTarget = 'BOX' | 'PALLET';
+
+export interface ScanPayload {
+  code: string;
+  target: ScanTarget;
+}
+
+export interface ScanResponse {
+  type: ScanTarget;
+  label: string;
+  quantity?: number;
+  unscanned?: boolean;
+}
+
+export const getAll = async (): Promise<ShipmentsResponseNew> => {
+  return (await axiosClassic.get(ApiRoutes.FIND_ALL)).data;
 };
 
-export const pushDB = async (data: any): Promise<boolean> => {
-  return await axiosClassic.post(ApiRoutes.CREATE_ANDROID, data);
+export const getOne = async (name: string): Promise<ShipmentData> => {
+  return (await axiosClassic.get(`${ApiRoutes.FIND_ONE}/${name}`)).data;
 };
 
-// export const moveCode = async (data: MoveBoxPayload): Promise<boolean> => {
-//   return await axiosClassic.patch(ApiRoutes.MOVE_REPORT, data);
-// };
+export const scan = async (shipmentName: string, payload: ScanPayload): Promise<ScanResponse> => {
+  const { data } = await axiosClassic.post(`${ApiRoutes.SCAN}/${shipmentName}`, payload);
+  return data;
+};
+
+export const unScan = async (shipmentName: string, payload: ScanPayload): Promise<ScanResponse> => {
+  const { data } = await axiosClassic.post(`${ApiRoutes.UN_SCAN}/${shipmentName}`, payload);
+  return data;
+};

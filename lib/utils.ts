@@ -8,44 +8,6 @@ export function cn(...inputs: ClassValue[]) {
 
 import { Shipment } from '@/store/shipments';
 
-// export const loadShipment = async (): Promise<Shipment[]> => {
-//   try {
-//     const { files } = await Filesystem.readdir({
-//       path: 'warehouse',
-//       directory: Directory.Documents,
-//     });
-
-//     const shipmentFiles = files.filter((file) => file.name.endsWith('.json'));
-//     const shipments: Shipment[] = [];
-
-//     for (const file of shipmentFiles) {
-//       try {
-//         const result = await Filesystem.readFile({
-//           path: `warehouse/${file.name}`,
-//           directory: Directory.Documents,
-//           encoding: Encoding.UTF8,
-//         });
-
-//         const data = result.data as string;
-//         const shipmentData = JSON.parse(data);
-
-//         shipments.push(shipmentData);
-//       } catch (error) {
-//         console.error(`Error reading file ${file.name}:`, error);
-//       }
-//     }
-
-//     return shipments;
-//   } catch (error) {
-//     console.error('Error loading shipments:', error);
-//     return [];
-//   }
-// };
-
-// lib/utils.ts
-
-// lib/utils.ts
-
 export const loadShipment = async (): Promise<Shipment[]> => {
   try {
     console.log('🔍 Loading from Documents directory...');
@@ -58,7 +20,6 @@ export const loadShipment = async (): Promise<Shipment[]> => {
     const fileNames = result.files.map((file: any) => file.name || file);
     console.log('📁 Files found in Documents:', fileNames.join(','));
 
-    // Фильтруем JSON файлы с правильной типизацией
     const jsonFiles = fileNames.filter((fileName: string) => fileName.endsWith('.json'));
     console.log('📄 JSON files:', jsonFiles.join(','));
 

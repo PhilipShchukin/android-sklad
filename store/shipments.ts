@@ -1,99 +1,3 @@
-// import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
-// import { create } from 'zustand';
-
-// export type ReportData = {
-//   id: string;
-//   startDate: string;
-//   endDate: string;
-//   gtin: string;
-//   agent: string;
-//   manufactureDate: string;
-//   bbd: string;
-//   batch: string;
-//   name: string;
-//   description: string;
-//   status: string;
-//   createdAt: string;
-//   updatedAt: string;
-//   codesCount: number;
-
-//   // локальные изменения пользователя
-//   scanned?: number;
-//   completedAt?: string | null;
-// };
-
-// export type Report = {
-//   id: string;
-//   quantity?: number;
-//   selectAll?: boolean;
-//   reportData: ReportData;
-// };
-
-// export type Shipment = {
-//   filename: string;
-//   agent: string;
-//   shipDate: string;
-//   code: number;
-//   creator: string;
-//   applicationNumber: number;
-//   closeDate: string;
-//   invoiceDate: string;
-//   yearDate: string;
-//   description: string;
-//   selectedReports: Report[];
-// };
-
-// export type Selection = {
-//   filename: string;
-//   reportId: string;
-// };
-
-// type StoreState = {
-//   shipments: Shipment[];
-//   selected: Selection | null;
-
-//   setShipments: (files: Shipment[]) => void;
-//   selectReport: (filename: string, reportId: string) => void;
-//   updateReportData: (reportId: string, updateFn: (data: ReportData) => ReportData) => Promise<void>;
-// };
-
-// export const useShipmentsStore = create<StoreState>((set, get) => ({
-//   shipments: [],
-//   selected: null,
-
-//   setShipments: (files) => set({ shipments: files }),
-
-//   selectReport: (filename, reportId) => set({ selected: { filename, reportId } }),
-
-//   updateReportData: async (reportId, updateFn) => {
-//     const { shipments, selected } = get();
-//     if (!selected) return;
-
-//     const file = shipments.find((f) => f.filename === selected.filename);
-//     if (!file) return;
-
-//     const updatedReports = file.selectedReports.map((r) =>
-//       r.id === reportId ? { ...r, reportData: updateFn(r.reportData) } : r,
-//     );
-
-//     const updatedFile: Shipment = {
-//       ...file,
-//       selectedReports: updatedReports,
-//     };
-
-//     await Filesystem.writeFile({
-//       path: `warehouse/${updatedFile.filename}`,
-//       directory: Directory.External,
-//       encoding: Encoding.UTF8,
-//       data: JSON.stringify(updatedFile, null, 2),
-//     });
-
-//     set({
-//       shipments: shipments.map((f) => (f.filename === updatedFile.filename ? updatedFile : f)),
-//     });
-//   },
-// }));
-
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import { create } from 'zustand';
 
@@ -183,7 +87,6 @@ export const useShipmentsStore = create<StoreState>((set, get) => ({
     set({ shipments: files });
   },
 
-  // store/shipments.ts
   selectReport: (filename: string, reportId: string) => {
     console.log(
       '🎯 selectReport called with RAW values:',

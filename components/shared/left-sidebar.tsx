@@ -1,8 +1,5 @@
-// components/LeftSidebar.tsx
-import React from 'react';
-import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer'; // shadcn components
 import { Button } from '@/components/ui/button';
-import Link from 'next/link';
+import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer'; // shadcn components
 import { ShipmentsResponse } from '@/types/android-types';
 
 export function LeftSidebar({ shipments }: { shipments: ShipmentsResponse }) {
@@ -29,11 +26,6 @@ export function LeftSidebar({ shipments }: { shipments: ShipmentsResponse }) {
               {item.id}
             </a>
           ))}
-          {/* {shipments?.map(s => (
-            <Link key={s.id} href="/dashboard">
-              <a className="block p-2 rounded hover:bg-muted">{s.id}</a>
-            </Link>
-          ))} */}
         </nav>
       </DrawerContent>
     </Drawer>

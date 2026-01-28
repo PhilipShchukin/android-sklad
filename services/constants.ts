@@ -1,6 +1,8 @@
 export enum ApiRoutes {
-  FULL_ALL = 'android/find-all',
-  CREATE_ANDROID = 'android/create',
+  FIND_ALL = 'android/find-all',
+  FIND_ONE = 'android/find-one',
+  SCAN = 'android/scan',
+  UN_SCAN = 'android/unscan',
 }
 
 export enum Status {

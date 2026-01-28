@@ -1,7 +1,5 @@
-// components/CartSidebar.tsx
-import React from 'react';
-import { Drawer, DrawerContent, DrawerTrigger } from '@/components/ui/drawer';
 import { Button } from '@/components/ui/button';
+import { Drawer, DrawerContent, DrawerTrigger } from '@/components/ui/drawer';
 
 export function CartSidebar({ summary }: { summary: any }) {
   return (
@@ -13,18 +11,7 @@ export function CartSidebar({ summary }: { summary: any }) {
       </DrawerTrigger>
       <DrawerContent className="w-80 p-4">
         <h3 className="font-semibold mb-2">Корзина / Статус</h3>
-        <div>
-          {/* render summary */}
-          {/* {summary?.tasks?.map((t:any) => (
-            <div key={t.id} className="flex justify-between items-center p-2 border-b">
-              <div>
-                <div>{t.product.name}</div>
-                <div className="text-sm text-muted-foreground">{t.collected}/{t.required}</div>
-              </div>
-              <div>{t.status === 'DONE' ? '✅' : (t.status === 'IN_PROGRESS' ? '⏳' : '🟡')}</div>
-            </div>
-          ))} */}
-        </div>
+        <div></div>
       </DrawerContent>
     </Drawer>
   );
